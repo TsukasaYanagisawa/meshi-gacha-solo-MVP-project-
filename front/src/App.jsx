@@ -1,16 +1,14 @@
 import "./App.css";
-import { useEffect, useState } from "react";
+import Title from "./components/Title";
+import Gacha from "./components/Gacha";
 
 function App() {
-  const [message, setMessage] = useState();
-
-  useEffect(() => {
-    fetch("/api")
-      .then((res) => res.text())
-      .then((data) => setMessage(data));
-  }, []);
-
-  return <div className="App">Message from the backend: {message}</div>;
+  return (
+    <div>
+      <Title />
+      <Gacha />
+    </div>
+  );
 }
 
 export default App;
