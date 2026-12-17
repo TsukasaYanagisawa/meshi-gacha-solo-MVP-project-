@@ -1,6 +1,14 @@
-function GachaButton({ onSpin, disabled }) {
+function GachaButton({ shops, onResult }) {
+  //ガチャを回す
+  const spinGacha = () => {
+    if (shops.lengrh === 0) return;
+
+    const randomIndex = Math.floor(Math.random() * shops.length);
+    onResult(shops[randomIndex]);
+  };
+
   return (
-    <button onClick={onSpin} disabled={disabled}>
+    <button onClick={spinGacha} disabled={shops.length === 0}>
       🎰 ガチャを回す！
     </button>
   );
