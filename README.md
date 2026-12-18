@@ -11,7 +11,7 @@
 MESHI GACHAは、現在地周辺（未実装）や指定したエリアから飲食店を検索し、  
 ガチャ形式で今日行くお店をランダムに決めるアプリです。
 
-「今日何を食べよう？」「どのお店に行こう？」という悩みを楽しく解決すると共に  
+「今日何を食べよう？」「どのお店に行こう？」という悩nmみを楽しく解決すると共に  
 新たな発見につながればと思い開発しました。
 
 ## 主な機能
@@ -129,7 +129,7 @@ Hot Pepper Gourmet API
 
 ## 引用元
 
-・[Typograssy](https://github.com/kawarimidoll/typograssy): GitHubのcommit数を表示するグラフ（通称芝）
-・[Most Used Languages](https://github.com/anuraghazra/github-readme-stats): 使ってる言語の割合を表示してくれるツール
-・[GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats): コミットやPR数、使っている言語などの割合を表示してくれるツール
+・[Typograssy](https://github.com/kawarimidoll/typograssy): GitHubのcommit数を表示するグラフ（通称芝）  
+・[Most Used Languages](https://github.com/anuraghazra/github-readme-stats): 使ってる言語の割合を表示してくれるツール  
+・[GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats): コミットやPR数、使っている言語などの割合を表示してくれるツール  
 ・[skill-icons](https://github.com/tandpfun/skill-icons): 自分の持っている技術スタックを表示
