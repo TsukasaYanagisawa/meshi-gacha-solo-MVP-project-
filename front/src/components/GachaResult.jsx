@@ -7,9 +7,20 @@ function GachaResult({ result }) {
   const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${result.name} ${result.address}`,
   )}`;
+
+  //写真リンク
+  const imgUrl = result.photo?.l || result.logo_image;
+
   return (
     <div>
       <h2>🎉 今日のお店は...</h2>
+
+      {imgUrl ? (
+        <img src={imgUrl} alt={result.name} />
+      ) : (
+        <p>写真が未登録です</p>
+      )}
+
       <h3>{result.name}</h3>
 
       <p>
