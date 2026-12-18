@@ -3,7 +3,7 @@ import GenreSelect from "./GenreSelect";
 import AreaSelect from "./AreaSelect";
 import SearchButton from "./SearchButton";
 import GachaButton from "./GachaButton";
-import ShopList from "./shopList";
+import ShopList from "./ShopList";
 
 function MainScreen({
   selectGenre,

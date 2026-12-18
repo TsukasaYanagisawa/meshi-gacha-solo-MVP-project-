@@ -1,6 +1,8 @@
 import Title from "./Title";
 import GachaResult from "./GachaResult";
 import GachaButton from "./GachaButton";
+import { Button, VStack } from "@chakra-ui/react";
+import "./Button.css";
 
 function ResultScreen({ result, shops, onBack, onAgain }) {
   console.log("ResultScreen:", {
@@ -9,7 +11,7 @@ function ResultScreen({ result, shops, onBack, onAgain }) {
   });
 
   return (
-    <div>
+    <VStack gap={4}>
       <Title />
       {/* ガチャ結果 */}
       <GachaResult result={result} />
@@ -18,8 +20,10 @@ function ResultScreen({ result, shops, onBack, onAgain }) {
         もう一度ガチャる
       </GachaButton>
       {/* メイン画面に戻る */}
-      <button onClick={onBack}>← メインに戻る</button>
-    </div>
+      <Button className="back-button" onClick={onBack}>
+        ← メインに戻る
+      </Button>
+    </VStack>
   );
 }
 

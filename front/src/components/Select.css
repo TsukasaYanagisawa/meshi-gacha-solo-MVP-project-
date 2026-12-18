@@ -1,0 +1,58 @@
+/* =========================
+   エリア選択
+========================= */
+
+.area-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 36px 8px 14px !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  background: white !important;
+  color: #333 !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  transition: 0.2s ease;
+}
+
+.area-select:hover {
+  border-color: #ff8c42 !important;
+}
+
+.area-select:focus {
+  border-color: #ff8c42 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px #ff8c4230 !important;
+}
+
+/* =========================
+   カテゴリ・ジャンル選択
+========================= */
+
+.genre-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 36px 8px 14px !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  background: white !important;
+  color: #333 !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  transition: 0.2s ease;
+}
+
+.genre-select:hover:not(:disabled) {
+  border-color: #ff8c42 !important;
+}
+
+.genre-select:focus {
+  border-color: #ff8c42 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px #ff8c4230 !important;
+}
+
+.genre-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}

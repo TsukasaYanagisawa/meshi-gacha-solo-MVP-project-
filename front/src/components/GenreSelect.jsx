@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
+import { NativeSelect, VStack, Text } from "@chakra-ui/react";
+import "./Select.css";
 
 function GenreSelect({ selectGenre, onChange }) {
-  // カテゴリ一覧
   const [categories, setCategories] = useState([]);
-
-  // 選択中のカテゴリID
   const [selectedCategory, setSelectedCategory] = useState("");
-
-  // エラーメッセージ
   const [error, setError] = useState("");
 
-  // DBからカテゴリ・ジャンル一覧を取得
   useEffect(() => {
     const getCategories = async () => {
       try {
@@ -31,66 +27,68 @@ function GenreSelect({ selectGenre, onChange }) {
     getCategories();
   }, []);
 
-  // 選択中のカテゴリを取得
   const category = categories.find(
     (item) => String(item.id) === selectedCategory,
   );
 
-  // 選択中のカテゴリに属するジャンル
   const genres = category?.children || [];
 
   return (
-    <div>
+    <VStack align="stretch" gap={3} width="100%">
       {/* カテゴリ選択 */}
-      <label htmlFor="category">カテゴリ：</label>
+      <Text fontWeight="bold">カテゴリ：</Text>
 
-      <select
-        id="category"
-        value={selectedCategory}
-        onChange={(e) => {
-          setSelectedCategory(e.target.value);
+      <NativeSelect.Root size="lg">
+        <NativeSelect.Field
+          className="genre-select"
+          value={selectedCategory}
+          onChange={(e) => {
+            setSelectedCategory(e.target.value);
+            onChange("", "");
+          }}
+        >
+          <option value="">カテゴリを選択</option>
 
-          // ジャンルの選択をリセット
-          onChange("", "");
-        }}
-      >
-        <option value="">カテゴリを選択</option>
-
-        {categories.map((category) => (
-          <option key={category.id} value={category.id}>
-            {category.name}
-          </option>
-        ))}
-      </select>
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </NativeSelect.Field>
+        <NativeSelect.Indicator />
+      </NativeSelect.Root>
 
       {/* ジャンル選択 */}
-      <label htmlFor="genre">ジャンル：</label>
+      <Text fontWeight="bold">ジャンル：</Text>
 
-      <select
-        id="genre"
-        value={selectGenre}
-        disabled={!selectedCategory}
-        onChange={(e) => {
-          const selectedId = e.target.value;
+      <NativeSelect.Root size="lg">
+        <NativeSelect.Field
+          className="genre-select"
+          value={selectGenre}
+          disabled={!selectedCategory}
+          onChange={(e) => {
+            const selectedId = e.target.value;
 
-          const selectedGenre = genres.find(
-            (genre) => String(genre.id) === selectedId,
-          );
+            const selectedGenre = genres.find(
+              (genre) => String(genre.id) === selectedId,
+            );
 
-          onChange(selectedId, selectedGenre?.name || "");
-        }}
-      >
-        <option value="">ジャンルを選択</option>
+            onChange(selectedId, selectedGenre?.name || "");
+          }}
+        >
+          <option value="">ジャンルを選択</option>
 
-        {genres.map((genre) => (
-          <option key={genre.id} value={genre.id}>
-            {genre.name}
-          </option>
-        ))}
-      </select>
+          {genres.map((genre) => (
+            <option key={genre.id} value={genre.id}>
+              {genre.name}
+            </option>
+          ))}
+        </NativeSelect.Field>
+        <NativeSelect.Indicator />
+      </NativeSelect.Root>
 
-      {error && <p>{error}</p>}
-    </div>
+      {error && <Text color="red.500">{error}</Text>}
+    </VStack>
   );
 }
 

@@ -1,38 +1,37 @@
+import { Button } from "@chakra-ui/react";
+import "./Button.css";
+import "./Result.css";
+
 function GachaResult({ result }) {
-  if (!result) {
-    return <p>ガチャを回してお店を決めよう！</p>;
-  }
+  if (!result) return <p>ガチャを回してお店を決めよう！</p>;
 
-  // 店名と住所からGoogleマップのURLを作成
-  const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${result.name} ${result.address}`,
-  )}`;
-
-  //写真リンク
-  const imgUrl = result.photo?.l || result.logo_image;
+  const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${result.name} ${result.address}`)}`;
+  const imgUrl = result.photo?.pc?.l || result.logo_image;
 
   return (
-    <div>
+    <div className="gacha-result">
       <h2>🎉 今日のお店は...</h2>
 
       {imgUrl ? (
-        <img src={imgUrl} alt={result.name} />
+        <img className="result-image" src={imgUrl} alt={result.name} />
       ) : (
-        <p>写真が未登録です</p>
+        <div className="result-no-image">写真がありません</div>
       )}
 
       <h3>{result.name}</h3>
+      <p className="result-address">📍 {result.address}</p>
 
-      <p>
-        住所：
-        <a href={googleMapUrl} target="_blank" rel="noopener noreferrer">
-          {result.address}
-        </a>
-      </p>
+      <p className="result-distance">🚶 約 {result.distanceKm} km</p>
 
-      <a href={googleMapUrl} target="_blank" rel="noopener noreferrer">
-        Googleマップで見る 📍
-      </a>
+      <Button
+        as="a"
+        href={googleMapUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="map-button"
+      >
+        📍 Googleマップで見る
+      </Button>
     </div>
   );
 }

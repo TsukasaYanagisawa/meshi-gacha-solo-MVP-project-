@@ -1,0 +1,102 @@
+/* =========================
+   検索ボタン
+========================= */
+
+.search-button {
+  background: #ff8c42 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 12px 28px !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  transition: 0.2s ease !important;
+}
+
+.search-button:hover:not(:disabled) {
+  background: #ff7028 !important;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   ガチャボタン
+========================= */
+
+.gacha-button {
+  background: linear-gradient(135deg, #ffb347, #ff6b35) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 50px !important;
+  padding: 16px 36px !important;
+  font-size: 20px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  box-shadow: 0 5px 15px #ff6b3540 !important;
+  transition: 0.2s ease !important;
+}
+
+.gacha-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px #ff6b3560 !important;
+}
+
+/* =========================
+   無効状態
+========================= */
+
+.search-button:disabled,
+.gacha-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed !important;
+}
+
+/* =========================
+   Googleマップボタン
+========================= */
+
+.map-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #4285f4 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: 0.2s ease !important;
+  min-width: 190px;
+  justify-content: center;
+}
+
+.map-button:hover {
+  background: #286bd1 !important;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   メインに戻るボタン
+========================= */
+
+.back-button {
+  background: #6b7280 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  transition: 0.2s ease !important;
+  min-width: 190px;
+  justify-content: center;
+}
+
+.back-button:hover {
+  background: #4b5563 !important;
+  transform: translateY(-2px);
+}

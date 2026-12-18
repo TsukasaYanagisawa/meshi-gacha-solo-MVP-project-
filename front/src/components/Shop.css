@@ -1,0 +1,106 @@
+/* 検索結果全体 */
+.shop-list-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* 見出し */
+.shop-list-title {
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* カード一覧 */
+.shop-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  /* スクロール設定 */
+  max-height: 600px;
+  overflow-y: auto;
+
+  /* 右側のスクロールバー分の余白 */
+  padding: 0 10px 10px 0;
+}
+
+/* カード */
+.shop-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #1c1c1f;
+  border: 1px solid #303033;
+  border-radius: 14px;
+  transition: 0.2s ease;
+}
+
+.shop-card:hover {
+  transform: translateY(-3px);
+}
+
+/* 写真 */
+.shop-card-image,
+.shop-card-no-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.shop-card-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #303033;
+  color: #aaa;
+}
+
+/* カード内容 */
+.shop-card-content {
+  padding: 12px;
+}
+
+.shop-card-content h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.shop-card-content p {
+  margin: 5px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #aaa;
+}
+
+/* Googleマップ */
+.shop-card-map {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 12px;
+  background: #4285f4;
+  color: white;
+  border-radius: 8px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.shop-card-map:hover {
+  background: #286bd1;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  .shop-list {
+    grid-template-columns: 1fr;
+  }
+}

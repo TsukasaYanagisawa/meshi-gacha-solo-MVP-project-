@@ -1,4 +1,6 @@
+import { Button } from "@chakra-ui/react";
 import { searchShops } from "./shopApi";
+import "./Button.css";
 
 function SearchButton({
   area,
@@ -7,6 +9,7 @@ function SearchButton({
   onLoading,
   onError,
   onReset,
+  loading,
 }) {
   // APIでお店を検索
   const handleSearch = async () => {
@@ -34,7 +37,11 @@ function SearchButton({
     }
   };
 
-  return <button onClick={handleSearch}>お店を検索する</button>;
+  return (
+    <Button className="search-button" onClick={handleSearch} loading={loading}>
+      お店を検索する
+    </Button>
+  );
 }
 
 export default SearchButton;

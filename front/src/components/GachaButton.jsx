@@ -1,3 +1,6 @@
+import { Button } from "@chakra-ui/react";
+import "./Button.css";
+
 function GachaButton({ shops, onResult, children }) {
   const spinGacha = () => {
     if (typeof onResult !== "function") {
@@ -12,9 +15,13 @@ function GachaButton({ shops, onResult, children }) {
   };
 
   return (
-    <button onClick={spinGacha} disabled={!shops || shops.length === 0}>
+    <Button
+      className="gacha-button"
+      onClick={spinGacha}
+      disabled={!shops || shops.length === 0}
+    >
       {children || "🎰 ガチャを回す！"}
-    </button>
+    </Button>
   );
 }
 
